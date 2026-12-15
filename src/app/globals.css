@@ -1,0 +1,222 @@
+@import "tailwindcss";
+
+/*
+ * VENOW Design Token System (Phase 1)
+ *
+ * Section-to-Token Background Mapping:
+ * - Introduction / Brand Hero : var(--section-intro-bg)   (#000000 / secondary #050505)
+ * - Main Hero                 : var(--section-hero-bg)    (#050505)
+ * - Problem                   : var(--section-problem-bg) (#0C0C0E)
+ * - Platform Modules          : var(--section-modules-bg) (#111114)
+ * - AI Quotation Intelligence : var(--section-ai-bg)      (#F4F3EF, .theme-light)
+ * - About                     : var(--section-about-bg)   (#0C0C0E)
+ * - Final CTA                 : var(--section-cta-bg)     (#050505)
+ * - Footer                    : var(--section-footer-bg)  (#050505)
+ */
+
+:root {
+  /* Dark palette primitives */
+  --dark-intro: #000000;
+  --dark-page: #050505;
+  --dark-section: #0C0C0E;
+  --dark-section-alt: #111114;
+
+  --dark-card: #151518;
+  --dark-card-alt: #17171B;
+
+  --dark-text-primary: #FFFFFF;
+  --dark-text-secondary: #A1A1AA;
+  --dark-text-muted: #71717A;
+
+  --dark-border: rgba(255, 255, 255, 0.08);
+  --dark-border-card: rgba(255, 255, 255, 0.09);
+  --dark-border-strong: rgba(255, 255, 255, 0.12);
+
+  /* Light palette primitives (AI Quotation Intelligence) */
+  --light-page: #F4F3EF;
+  --light-card: #FFFFFF;
+  --light-card-alt: #ECEBE6;
+  --light-table-header: #EAE9E4;
+
+  --light-text-primary: #0B0B0C;
+  --light-text-secondary: #52525B;
+  --light-text-muted: #71717A;
+
+  --light-border: rgba(0, 0, 0, 0.08);
+  --light-border-strong: rgba(0, 0, 0, 0.12);
+
+  --light-btn-primary-bg: #111114;
+  --light-btn-primary-text: #FFFFFF;
+  --light-btn-secondary-border: rgba(11, 11, 12, 0.22);
+
+  /* Accent & semantic status */
+  --accent-primary: #10B981;
+  --accent-primary-accessible: #047857;
+  --accent-secondary: #6366F1;
+  --status-warning: #B45309;
+  --status-warning-bg: rgba(180, 83, 9, 0.08);
+  --status-success-bg: rgba(4, 120, 87, 0.1);
+
+  /* Section-specific background tokens */
+  --section-intro-bg: var(--dark-intro);
+  --section-intro-secondary-bg: var(--dark-page);
+  --section-hero-bg: var(--dark-page);
+  --section-problem-bg: var(--dark-page);
+  --section-modules-bg: var(--dark-section-alt);
+  --section-ai-bg: var(--light-page);
+  --section-about-bg: var(--dark-section);
+  --section-cta-bg: var(--dark-page);
+  --section-footer-bg: var(--dark-page);
+
+  /* Shared radii */
+  --radius-card: 16px;
+  --radius-panel: 40px;
+
+  /* Active semantic tokens (default: dark theme) */
+  --surface-page: var(--dark-page);
+  --surface-section: var(--dark-section);
+  --surface-card: var(--dark-card);
+  --surface-card-alt: var(--dark-card-alt);
+  --surface-table-header: var(--dark-card-alt);
+  --surface-table-row: var(--dark-card);
+  --ink-primary: var(--dark-text-primary);
+  --ink-secondary: var(--dark-text-secondary);
+  --ink-muted: var(--dark-text-muted);
+  --line-border: var(--dark-border);
+  --line-border-card: var(--dark-border-card);
+  --line-border-strong: var(--dark-border-strong);
+  --btn-primary-bg: #FFFFFF;
+  --btn-primary-text: #08080B;
+  --btn-secondary-border: var(--dark-border-strong);
+}
+
+@theme inline {
+  --color-canvas: var(--surface-page);
+  --color-section: var(--surface-section);
+  --color-card: var(--surface-card);
+  --color-card-alt: var(--surface-card-alt);
+  --color-table-header: var(--surface-table-header);
+  --color-table-row: var(--surface-table-row);
+
+  --color-ink: var(--ink-primary);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-stroke: var(--line-border);
+  --color-stroke-card: var(--line-border-card);
+  --color-stroke-strong: var(--line-border-strong);
+
+  --color-accent: var(--accent-primary);
+  --color-accent-accessible: var(--accent-primary-accessible);
+  --color-accent-secondary: var(--accent-secondary);
+
+  /* Compatibility mappings for existing Tailwind tokens */
+  --color-obsidian: var(--dark-page);
+  --color-surface: var(--dark-section-alt);
+  --color-surface-muted: var(--dark-card-alt);
+  --color-foreground: var(--ink-primary);
+  --color-muted: var(--ink-secondary);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.theme-dark,
+[data-theme="dark"] {
+  --surface-page: var(--dark-page);
+  --surface-section: var(--dark-section);
+  --surface-card: var(--dark-card);
+  --surface-card-alt: var(--dark-card-alt);
+  --surface-table-header: var(--dark-card-alt);
+  --surface-table-row: var(--dark-card);
+  --ink-primary: var(--dark-text-primary);
+  --ink-secondary: var(--dark-text-secondary);
+  --ink-muted: var(--dark-text-muted);
+  --line-border: var(--dark-border);
+  --line-border-card: var(--dark-border-card);
+  --line-border-strong: var(--dark-border-strong);
+  --btn-primary-bg: #FFFFFF;
+  --btn-primary-text: #08080B;
+  --btn-secondary-border: var(--dark-border-strong);
+  color: var(--ink-primary);
+  background-color: var(--surface-page);
+}
+
+.theme-light,
+[data-theme="light"] {
+  --surface-page: var(--light-page);
+  --surface-section: var(--light-page);
+  --surface-card: var(--light-card);
+  --surface-card-alt: var(--light-card-alt);
+  --surface-table-header: var(--light-table-header);
+  --surface-table-row: var(--light-card);
+  --ink-primary: var(--light-text-primary);
+  --ink-secondary: var(--light-text-secondary);
+  --ink-muted: var(--light-text-muted);
+  --line-border: var(--light-border);
+  --line-border-card: var(--light-border);
+  --line-border-strong: var(--light-border-strong);
+  --btn-primary-bg: var(--light-btn-primary-bg);
+  --btn-primary-text: var(--light-btn-primary-text);
+  --btn-secondary-border: var(--light-btn-secondary-border);
+  color: var(--ink-primary);
+  background-color: var(--surface-page);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background-color: var(--dark-page);
+    color: var(--dark-text-primary);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--dark-page);
+    color: var(--dark-text-primary);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  img,
+  picture,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  ::selection {
+    background-color: #ffffff;
+    color: #08080b;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.bg-texture-dots {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 88% 70% at 50% 54%, black 34%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 70% at 50% 54%, black 34%, transparent 100%);
+}
+
+.bg-texture-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 88% 82% at 50% 45%, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 88% 82% at 50% 45%, black 40%, transparent 100%);
+}
