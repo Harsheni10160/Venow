@@ -13,7 +13,7 @@ if (typeof window !== "undefined") {
 function useMediaQuery(query: string): boolean {
   return useSyncExternalStore(
     (onStoreChange) => {
-      if (typeof window === "undefined") return () => {};
+      if (typeof window === "undefined") return () => { };
       const mq = window.matchMedia(query);
       mq.addEventListener("change", onStoreChange);
       return () => mq.removeEventListener("change", onStoreChange);
@@ -163,12 +163,12 @@ export function LifecycleSection() {
           typeof ResizeObserver === "undefined"
             ? null
             : new ResizeObserver(() => {
-                window.cancelAnimationFrame(resizeFrame);
-                resizeFrame = window.requestAnimationFrame(() => {
-                  measureGeometry();
-                  ScrollTrigger.refresh();
-                });
+              window.cancelAnimationFrame(resizeFrame);
+              resizeFrame = window.requestAnimationFrame(() => {
+                measureGeometry();
+                ScrollTrigger.refresh();
               });
+            });
         observer?.observe(timelineWrap);
 
         const rafId = window.requestAnimationFrame(() => {
@@ -180,7 +180,7 @@ export function LifecycleSection() {
             measureGeometry();
             ScrollTrigger.refresh();
           })
-          .catch(() => {});
+          .catch(() => { });
 
         return () => {
           window.cancelAnimationFrame(rafId);
@@ -273,15 +273,15 @@ export function LifecycleSection() {
                 style={
                   prefersReducedMotion
                     ? {
-                        borderColor: "rgba(255, 255, 255, 0.92)",
-                        color: "rgba(255, 255, 255, 1)",
-                        boxShadow: "0 0 14px rgba(255, 255, 255, 0.24)",
-                      }
+                      borderColor: "rgba(255, 255, 255, 0.92)",
+                      color: "rgba(255, 255, 255, 1)",
+                      boxShadow: "0 0 14px rgba(255, 255, 255, 0.24)",
+                    }
                     : {
-                        borderColor: "rgba(255, 255, 255, 0.14)",
-                        color: "rgba(255, 255, 255, 0.42)",
-                        boxShadow: "none",
-                      }
+                      borderColor: "rgba(255, 255, 255, 0.14)",
+                      color: "rgba(255, 255, 255, 0.42)",
+                      boxShadow: "none",
+                    }
                 }
                 className="relative z-10 flex h-10 w-10 items-center justify-center rounded-lg border bg-[var(--surface-card-alt)] font-mono text-xs font-semibold"
               >
