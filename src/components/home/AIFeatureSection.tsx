@@ -183,7 +183,7 @@ export function AIFeatureSection() {
     useState<SupplierTabId | null>(null);
 
   const canPinDesktop = useMediaQuery(
-    "(min-width: 1200px) and (min-height: 760px)"
+    "(min-width: 1200px) and (min-height: 640px)"
   );
   const prefersReducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
   const isPinnedStoryActive = canPinDesktop && !prefersReducedMotion;
@@ -193,15 +193,19 @@ export function AIFeatureSection() {
     isPinnedStoryActive && activeBeat <= 1 && activeSupplierId === "apex";
 
   // 1. Single persistent GSAP ScrollTrigger pinning the 4-beat desktop story.
-  // Independent of supplier tabs and buyer selection so state interactions never recreate ScrollTrigger.
+  // Waits until isPinnedStoryActive commits so ScrollTrigger pins the desktop stage after hydration
+  // and after ProblemSection expands, rather than wrapping the SSR static fallback.
   useLayoutEffect(() => {
+    if (!isPinnedStoryActive) return undefined;
+
     const stageEl = pinTriggerRef.current;
     if (!stageEl) return undefined;
 
+    let isDisposed = false;
     const mm = gsap.matchMedia();
 
     mm.add(
-      "(min-width: 1200px) and (min-height: 760px) and (prefers-reduced-motion: no-preference)",
+      "(min-width: 1200px) and (min-height: 640px) and (prefers-reduced-motion: no-preference)",
       () => {
         const trigger = ScrollTrigger.create({
           trigger: stageEl,
@@ -212,6 +216,7 @@ export function AIFeatureSection() {
           scrub: true,
           anticipatePin: 1,
           invalidateOnRefresh: true,
+          refreshPriority: 1,
           onUpdate: (self) => {
             const nextProgress = clampProgress(self.progress);
             progressRef.current = nextProgress;
@@ -234,23 +239,26 @@ export function AIFeatureSection() {
         });
 
         const rafId = window.requestAnimationFrame(() => {
-          ScrollTrigger.refresh();
+          if (!isDisposed) ScrollTrigger.refresh();
         });
         document.fonts
-          ?.ready?.then(() => ScrollTrigger.refresh())
+          ?.ready?.then(() => {
+            if (!isDisposed) ScrollTrigger.refresh();
+          })
           .catch(() => { });
 
         return () => {
           window.cancelAnimationFrame(rafId);
-          trigger.kill();
+          trigger.kill(true);
         };
       }
     );
 
     return () => {
+      isDisposed = true;
       mm.revert();
     };
-  }, []);
+  }, [isPinnedStoryActive]);
 
   // 2. Beat 2 GSAP extraction timeline (Apex desktop scroll-controlled).
   useLayoutEffect(() => {
@@ -443,7 +451,7 @@ export function AIFeatureSection() {
       currentTl?.kill();
       extractionTlRef.current = null;
     };
-  }, [isApexScrollControlled, isPinnedStoryActive, activeBeat, activeSupplierId]);
+  }, [isApexScrollControlled, isPinnedStoryActive, activeSupplierId]);
 
   // 3. Beat 3 GSAP Application Validation timeline (0.50–0.75).
   useLayoutEffect(() => {
@@ -686,11 +694,10 @@ export function AIFeatureSection() {
         id="ai-quotation-stage"
         data-active-beat={currentBeat.step}
         data-story-progress="0.0000"
-        className={`mx-auto max-w-7xl px-5 sm:px-8 ${
-          isPinnedStoryActive
-            ? "flex min-h-[100svh] flex-col justify-start pb-3 pt-[74px]"
-            : ""
-        }`}
+        className={`mx-auto max-w-7xl px-5 sm:px-8 ${isPinnedStoryActive
+          ? "flex min-h-[100svh] flex-col justify-start pb-3 pt-[74px]"
+          : ""
+          }`}
       >
         {/* Header + Desktop Step Indicator */}
         <div className="flex flex-col justify-between gap-3 lg:flex-row lg:items-end">
